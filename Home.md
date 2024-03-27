@@ -3,7 +3,7 @@
 Vividblog is an api for managing blogs with user authentication built on RESTful principles. 
 # Setting up
 
-Vividblog is built using Flask-RESTful and uses marshmallo for data serialisation and validation. 
+Vividblog is built using [Flask-RESTful]([Flask-RESTful — Flask-RESTful 0.3.10 documentation](https://flask-restful.readthedocs.io/en/latest/))and uses [Marshmallo]([marshmallow: simplified object serialization — marshmallow 3.21.1 documentation](https://marshmallow.readthedocs.io/en/stable/)) for data serialisation and validation. 
 
 1. First set up your virtual environment using a version of python. More information of how to set up a virtual environment is here
 
@@ -29,7 +29,7 @@ JWT_SECRET_KEY=a_random_hash
 JWT_ACCESS_TOKEN_EXPIRES=30
 ```
 
-You can generate random hashes here
+You can generate random hashes [here]([Generate Random MD5 Hashes - Online Hash Tools](https://onlinehashtools.com/generate-random-md5-hash)) 
 
 4. Run the app
 
@@ -40,7 +40,7 @@ You can generate random hashes here
 
 # Auth
 
-Authentication is by __JWT__.
+Authentication is by [JWT](https://dev.to/jaypmedia/jwt-explained-in-4-minutes-with-visuals-g3n)
 
 __Login Authentication endpoint__: `/api/v1/auth/login` __(POST)__
 __Signup Authentication endpoint__: `/api/v1/user` __(POST)__
