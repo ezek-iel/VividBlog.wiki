@@ -3,7 +3,7 @@
 Vividblog is an api for managing blogs with user authentication built on RESTful principles. 
 # Setting up
 
-Vividblog is built using [Flask-RESTful](https://flask-restful.readthedocs.io/en/latest/)and uses [Marshmallo](https://marshmallow.readthedocs.io/en/stable/) for data serialisation and validation. 
+Vividblog is built using [Flask-RESTful](https://flask-restful.readthedocs.io/en/latest/)and uses [Marshmallow](https://marshmallow.readthedocs.io/en/stable/) for data serialisation and validation. 
 
 1. First set up your virtual environment using a version of python. More information of how to set up a virtual environment is here
 
