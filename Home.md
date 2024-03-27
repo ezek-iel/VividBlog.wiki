@@ -1,3 +1,4 @@
+# ⚠️ Please, if there is any issue with the wiki, feel free to contribute
 # Overview
 
 Vividblog is an api for managing blogs with user authentication built on RESTful principles. 
