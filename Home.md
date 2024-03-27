@@ -38,9 +38,43 @@ You can generate random hashes here
 ./auto/boot.sh #Linux/MacOS
 ```
 
+# Auth
+
+Authentication is by __JWT__.
+
+__Login Authentication endpoint__: `/api/v1/auth/login` __(POST)__
+__Signup Authentication endpoint__: `/api/v1/user` __(POST)__
+
+__Request__:
+
+```json
+{
+	"username" : "Ezekiel",
+	"password" : "mypassword"
+}
+```
+
+__Response__:
+
+```json
+{
+	"access_token": "An access token to use in your header"
+}
+```
+
+By default a JWT only lasts for 30 minutes. but you can change it in your `.env` file 
+
+```env
+JWT_ACCESS_TOKEN_EXPIRES=<random number>
+```
+
 # Responses
 
 The following are the types of responses to be expected from this api
+
+>[!Note]
+>Wherever null was recorded as a response and there was a __200__ status code, this automatically returns this 200 message
+
 
 ## 404
 
@@ -85,7 +119,7 @@ An endpoint communicates two things
 
 | Endpoints                      | Available Methods | Description                                  | Parameters |
 | ------------------------------ | ----------------- | -------------------------------------------- | ---------- |
-| `/api/v1/users`                | POST, GET         | Deals with a list of use                     |            |
+| `/api/v1/users`                | POST, GET         | Deals with a list of users                   |            |
 | `/api/v1/users/<userid>`       | GET, PUT, DELETE  | Deals with an individual user                |            |
 | `/api/v1/users/<userid>/blogs` | GET               | Deals with the blog of a particular user lar |            |
 
@@ -272,6 +306,237 @@ __Response__
 
 ## Blog Endpoints
 
-| Endpoint        | Available Methods | Description |
-| --------------- | ----------------- | ----------- |
-| `/api/v1/blogs` | GET, POST         |             |
+| Endpoint                                      | Available Methods | Description                                   |
+| --------------------------------------------- | ----------------- | --------------------------------------------- |
+| `/api/v1/blogs`                               | GET, POST         | Dealing with a list of blo                    |
+| `/api/v1/blogs/<blogid>`                      | GET, PUT, DELETE  | Dealing with a particular b                   |
+| `/api/v1/blogs/<blogid>/comments`             | GET, POST         | Dealing with a blog's coments                 |
+| `/api/v1/blogs/<blogid>/comments/<commentid>` | GET, PUT, DELE    | Dealing with a comment of a particulatr blog. |
+### `/blogs`
+
+#### POST (auth required)
+
+__Description__: Add a blog
+
+__Request__:
+
+```json
+{
+	"title": "a New Blog Post about ik",
+	"post": "This is the post for a new blog post",
+	"author_id": "4ce8900c-efb9-4cec-a84c-18f0155d0c04"
+}
+```
+
+__Response__:
+
+```json
+null
+```
+
+#### GET
+
+__Description__: Get all blogs
+__Query Parameters__: 
+-  __currentPage__: The current page of the response
+- __itemsPerPage__:  The number of items in a particular page
+- __username__: Search query by username
+
+__Request__:
+
+```json
+null
+```
+
+__Response__:
+
+```json
+{
+	"blogs": [
+		{
+			"id": "e667bc83-8fcd-41b4-a4e1-e14866a76063",
+			"title": "Force five summer Mr.",
+			"post": "Show approach case edge boy point third until. Kid often meeting including speak.\nCourt certain challenge enjoy. Local model possible many thus response science over.\nTest throughout expect. Ability their feeling nation memory heavy peace trade. Though simple attention fall single.",
+			"created": "2024-02-14T00:00:42",
+			"updated": null,
+			"likes": 12,
+			"comments_number": 0,
+			"author_id": "30c4dd33-3ecb-463e-a9b3-16f5692d69f9",
+			"blog_url": "http://127.0.0.1:5000/api/v1/blogs/e667bc83-8fcd-41b4-a4e1-e14866a76063",
+			"author_url": "http://127.0.0.1:5000/api/v1/users/30c4dd33-3ecb-463e-a9b3-16f5692d69f9"
+		},
+		{
+			"id": "abf8c8c4-185b-4354-8692-639438cf5ee7",
+			"title": "Personal herself go stock tax.",
+			"post": "Although move man evening. Hundred wear price agency research.\nTrip serve happy change enter official themselves. Raise event statement this window thing.\nHowever indicate because rise college seat. Stay third threat others. Activity run thing best.",
+			"created": "2024-02-16T23:37:43",
+			"updated": null,
+			"likes": 8,
+			"comments_number": 2,
+			"author_id": "1d509239-21ca-4454-ad5b-e54db54ab374",
+			"blog_url": "http://127.0.0.1:5000/api/v1/blogs/abf8c8c4-185b-4354-8692-639438cf5ee7",
+			"author_url": "http://127.0.0.1:5000/api/v1/users/1d509239-21ca-4454-ad5b-e54db54ab374"
+		}
+	],
+	"total_pages": 501,
+	"page": 1,
+	"page_number": 2,
+	"next_page": "http://127.0.0.1:5000/api/v1/blogs?currentPage=2",
+	"previous_page": null
+}
+```
+
+### `/blogs/<blogid>`
+
+#### PUT (auth_required)
+
+__Description__: update a particular blog
+__Request__
+
+```json
+{
+	"title": "a New Blog Post about ik",
+	"post": "This is the post for a new blog post",
+	"author_id": "4ce8900c-efb9-4cec-a84c-18f0155d0c04"
+}
+```
+
+__Response__
+
+```json
+null
+```
+
+#### GET
+__Description__: Get a particulare blog
+__Request__
+
+```json
+null
+```
+
+__Response__
+
+```json
+{
+	"id": "0c1d5bbe-25e1-453d-a910-9e6503a60013",
+	"title": "Provide control though.",
+	"post": "Staff note represent college house news. Minute pattern shake may road provide treatment build. Rock everything no pick party color. Role about ahead answer three.\nActivity can civil wife within join would significant. Hit sing away professional argue per able. Area never scene few economy or.\nSuccessful positive month laugh. Tree close collection over drug Mr. Its who red particular artist group represent. Bar enjoy system focus fast.",
+	"created": "2024-01-25T12:02:39",
+	"updated": null,
+	"likes": 1,
+	"comments_number": 2,
+	"author_id": "2ce20fc5-88fd-4f91-b6d8-d310a14510f5",
+	"comments_url": "http://127.0.0.1:5000/api/v1/blogs/0c1d5bbe-25e1-453d-a910-9e6503a60013/comments"
+}
+```
+
+#### DELETE (auth_required)
+
+__Description__: Delete a particular blog
+
+__Request__
+
+```json
+null
+```
+
+__Response__
+
+```json
+null
+```
+
+### `/blog/<blogid>/comments`
+
+#### POST (auth_required)
+
+__Description__: Create a comment for a blog
+
+__Request__
+
+```json
+
+```
+
+__Response__
+
+```json
+null
+```
+
+#### GET 
+
+__Description__: Get comments for a blog
+
+__Request__
+
+```json
+null
+```
+
+__Response__
+
+```json
+{
+	"No of comments": 2,
+	"comments": [
+		{
+			"id": "1d784b02-fd30-426a-98e9-095a94cae418",
+			"message": "Structure community protect performance impact parent a bed seat group everyone sister.",
+			"author_id": "c79e9131-4db2-4288-89ca-a61af26b5b56",
+			"blog_id": "519e9264-7e18-4a52-8f08-eec9ccbb8eb8",
+			"date_written": "2024-02-01 13:23:48"
+		},
+		{
+			"id": "bd301086-b0ba-4ebd-9b58-7377229035cf",
+			"message": "Whether final already together single happy player national professional every our fire strong write reveal.",
+			"author_id": "9ab65189-755d-4cc7-8863-b271b24a3bd4",
+			"blog_id": "519e9264-7e18-4a52-8f08-eec9ccbb8eb8",
+			"date_written": "2024-03-02 22:01:45"
+		}
+	]
+}
+```
+
+### `/blog/<blogid>/comments/<commentid>`
+
+#### GET
+
+__Description__: Get a particular comment from a particular blog
+
+__Request__: 
+
+```json
+null
+```
+
+__Response__: 
+
+```json
+{
+	"id": "1d784b02-fd30-426a-98e9-095a94cae418",
+	"message": "Structure community protect performance impact parent a bed seat group everyone sister.",
+	"author_id": "c79e9131-4db2-4288-89ca-a61af26b5b56",
+	"blog_id": "519e9264-7e18-4a52-8f08-eec9ccbb8eb8",
+	"date_written": "2024-02-01 13:23:48"
+}
+```
+
+#### DELETE (auth_required)
+
+__Description__: Delete a particular comment for a particular blog
+
+__Request__: 
+
+```json
+null
+```
+
+__Response__:
+
+```json
+null
+```
+
+
