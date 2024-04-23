@@ -1,12 +1,12 @@
-# ⚠️ Please, if there is any issue with the wiki, feel free to contribute
+#coding #web-development #apis
 # Overview
 
 Vividblog is an api for managing blogs with user authentication built on RESTful principles. 
 # Setting up
 
-Vividblog is built using [Flask-RESTful](https://flask-restful.readthedocs.io/en/latest/)and uses [Marshmallow](https://marshmallow.readthedocs.io/en/stable/) for data serialisation and validation. 
+Vividblog is built using [Flask-RESTful](https://flask-restful.readthedocs.io/en/latest/)and uses [Marshmallo](https://marshmallow.readthedocs.io/en/stable/) for data serialisation and validation. 
 
-1. First set up your virtual environment using a version of python. More information of how to set up a virtual environment is here
+1. First set up your virtual environment using a version of python. More information of how to set up a virtual environment is [here](https://www.geeksforgeeks.org/create-virtual-environment-using-venv-python/)
 
 ```bash
 python3 -m venv .venv
@@ -168,41 +168,31 @@ __Response__
 {
 	"users": [
 		{
-			"id": "d68336df-fd93-4eb3-9ceb-d89d0ffed3b9",
-			"username": "Taylor",
-			"emailaddress": "anthonyjones@gomez.net",
+			"id": "354ca710-9d1a-43cc-a03b-2a7a66af6c78",
+			"username": "Charles",
+			"email_address": "teresa20@gmail.com",
 			"title": "Beginner",
 			"followers": 0,
-			"avatar_url": "https://www.gravatar.com/anthonyjones@gomez.net",
-			"date_joined": "2021-06-24T07:50:08",
-			"user_url": "http://127.0.0.1:5000/api/v1/users/d68336df-fd93-4eb3-9ceb-d89d0ffed3b9"
+			"avatar_url": "https://www.robohash.org/teresa20@gmail.com",
+			"date_joined": "2022-09-18T00:18:48",
+			"user_url": "http://127.0.0.1:5000/api/v1/users/354ca710-9d1a-43cc-a03b-2a7a66af6c78"
 		},
 		{
-			"id": "b205a62c-5c0d-49de-bcad-12f05866500a",
-			"username": "Scott",
-			"emailaddress": "jeremypatterson@butler-rojas.com",
+			"id": "edb0dd2c-4515-4e21-8692-342b79af77ff",
+			"username": "Amber",
+			"email_address": "louis72@yahoo.com",
 			"title": "Beginner",
 			"followers": 0,
-			"avatar_url": "https://www.gravatar.com/jeremypatterson@butler-rojas.com",
-			"date_joined": "2023-01-07T05:53:38",
-			"user_url": "http://127.0.0.1:5000/api/v1/users/b205a62c-5c0d-49de-bcad-12f05866500a"
-		},
-		{
-			"id": "c6f31af9-f16d-47c2-8b4b-e944e99d449e",
-			"username": "Richard",
-			"emailaddress": "breannarobinson@robinson.com",
-			"title": "Beginner",
-			"followers": 0,
-			"avatar_url": "https://www.gravatar.com/breannarobinson@robinson.com",
-			"date_joined": "2022-01-24T00:27:54",
-			"user_url": "http://127.0.0.1:5000/api/v1/users/c6f31af9-f16d-47c2-8b4b-e944e99d449e"
+			"avatar_url": "https://www.robohash.org/louis72@yahoo.com",
+			"date_joined": "2022-05-28T05:27:00",
+			"user_url": "http://127.0.0.1:5000/api/v1/users/edb0dd2c-4515-4e21-8692-342b79af77ff"
 		}
 	],
-	"total_pages": 67,
-	"page": "1",
-	"page_number": 3,
-	"next_page": "http://127.0.0.1:5000/api/v1/users?page=2&page_size=3",
-	"previous_page": null
+	"total_pages": 100,
+	"page": "2",
+	"page_number": 2,
+	"next_page": "http://127.0.0.1:5000/api/v1/users?currentPage=3&itemsPerPage=2",
+	"previous_page": "http://127.0.0.1:5000/api/v1/users?currentPage=1&itemsPerPage=2"
 }
 ```
 
@@ -223,13 +213,13 @@ __Response__
 
 ```json
 {
-	"id": "4ce8900c-efb9-4cec-a84c-18f0155d0c04",
-	"username": "Ezekiel",
-	"emailaddress": "ezekiel@ezekiel.com",
-	"title": "Technical Writer",
+	"id": "4c7d516a-8509-4fa6-a9f9-5db1796833b2",
+	"username": "Michael",
+	"email_address": "flynnjade@sullivan-maldonado.com",
+	"title": "Beginner",
 	"followers": 0,
-	"avatar_url": "https://www.gravatar.com/ezekiel@ezekiel.com",
-	"date_joined": "2024-03-23T20:56:55.396516"
+	"avatar_url": "https://www.robohash.org/flynnjade@sullivan-maldonado.com",
+	"date_joined": "2021-05-16T02:43:46"
 }
 ```
 
@@ -243,9 +233,10 @@ __Request__:
 
 ```json
 {
-  "username": "string",
-  "email": "user@example.com",
-  "password": "string"
+	"username" : "Ezekiel",
+	"email_address" : "ezekiel@ezekiel.com",
+	"title" : "Technical Writer",
+	"password" : "damilola"
 }
 ```
 
@@ -290,16 +281,34 @@ __Response__
 {
 	"blogs": [
 		{
-			"id": "2fe18705-bd2b-4dee-8aea-beb83ceca018",
-			"title": "a New Blog Post",
-			"post": "This is the post for a new blog post",
-			"created": "2024-03-24T09:48:51.560375",
-			"updated": null,
-			"likes": 0,
-			"comments_number": 0,
-			"author_id": "4ce8900c-efb9-4cec-a84c-18f0155d0c04",
-			"blog_url": "http://127.0.0.1:5000/api/v1/blogs/2fe18705-bd2b-4dee-8aea-beb83ceca018",
-			"author_url": "http://127.0.0.1:5000/api/v1/users/4ce8900c-efb9-4cec-a84c-18f0155d0c04"
+			{
+    "id": "dc34a0bb-c264-48e2-a232-b37af6d30bca",
+    "title": "Age break ball member up.",
+    "introduction": "Occur this likely weight drug energy fear authority quickly.",
+    "ingredients_involved": [
+        "carrot\n",
+        "tomato\n",
+        "flour\n"
+    ],
+    "steps_involved": [
+        "Mrs management check meeting. Physical avoid us air gun.",
+        "Program course else summer those agreement. Seven president measure experience half place. Reduce use he and central attorney realize. President point institution.",
+        "Recently character public class loss green. Rule consumer suffer foreign participant.",
+        "List debate individual theory. Factor prove executive song.",
+        "Information believe son white company say ever. Across during majority tax soon.",
+        "Score her probably forget right. Politics citizen option ball.",
+        "Sound third information north people account. My set behavior per.",
+        "Small me coach despite administration onto realize. Great position himself.",
+        "Future wrong sound score. Positive investment camera hotel. All continue ability science."
+    ],
+    "conclusion": "Big while easy feel room off hour always necessary end shoulder.",
+    "created": "2024-01-18T10:51:42",
+    "updated": null,
+    "likes": 0,
+    "comments_number": 5,
+    "author_id": "354ca710-9d1a-43cc-a03b-2a7a66af6c78",
+    "comments_url": "http://127.0.0.1:5000/api/v1/blogs/dc34a0bb-c264-48e2-a232-b37af6d30bca/comments"
+}
 		}
 	]
 }
@@ -323,9 +332,28 @@ __Request__:
 
 ```json
 {
-	"title": "a New Blog Post about ik",
-	"post": "This is the post for a new blog post",
-	"author_id": "4ce8900c-efb9-4cec-a84c-18f0155d0c04"
+    "title": "How to Make Marshmallows",
+    "introduction": "Marshmallows are sweet, fluffy treats that can be made at home with a few basic ingredients.",
+    "ingredients_involved": [
+        "2 tablespoons gelatin",
+        "1/2 cup cold water",
+        "2 cups granulated sugar",
+        "1/2 cup corn syrup",
+        "1/2 cup hot water",
+        "1 teaspoon vanilla extract",
+        "Pinch of salt",
+        "Powdered sugar for dusting"
+    ],
+    "steps_involved": [
+        "Sprinkle gelatin over cold water and let it bloom.",
+        "In a saucepan, mix sugar, corn syrup, and hot water, then bring to a boil.",
+        "Once boiling, pour into the gelatin mixture and mix with an electric mixer on high speed until fluffy.",
+        "Add vanilla extract and salt, then continue mixing until soft peaks form.",
+        "Pour the mixture into a greased and powdered sugar-dusted dish.",
+        "Let it set for at least 4 hours, then cut into cubes and dust with powdered sugar."
+    ],
+    "conclusion": "Enjoy your homemade marshmallows! Store them in an airtight container to keep them fresh.", 
+	"author_id" : "A random uuid"
 }
 ```
 
@@ -355,33 +383,38 @@ __Response__:
 {
 	"blogs": [
 		{
-			"id": "e667bc83-8fcd-41b4-a4e1-e14866a76063",
-			"title": "Force five summer Mr.",
-			"post": "Show approach case edge boy point third until. Kid often meeting including speak.\nCourt certain challenge enjoy. Local model possible many thus response science over.\nTest throughout expect. Ability their feeling nation memory heavy peace trade. Though simple attention fall single.",
-			"created": "2024-02-14T00:00:42",
+			"id": "2d02075d-ce2d-43a8-ad72-527db475525c",
+			"title": "Choice provide able identify national.",
+			"introduction": "Room prove issue far time site machine court agree head.",
+			"ingredients_involved": [
+				"potato\n",
+				"garlic\n",
+				"sugar\n",
+				"baking powder\n",
+				"eggs\n",
+				"vanilla extract\n",
+				"beef\n"
+			],
+			"steps_involved": [
+				"Upon whom system station move remember. Woman yeah size change. Tend on good meeting.",
+				"Thank life coach actually pay ask yet. Us more occur ability.",
+				"Little yourself its organization hundred relate act individual. Experience place determine letter social effort me. Strategy student visit indicate issue ahead assume real.",
+				"Wish lose away speak office. Cup child PM group. Some than cell in.",
+				"Investment nature interest outside PM order discover. Product television early expert opportunity view some. Strong necessary citizen worry final memory."
+			],
+			"conclusion": "Art hope strategy so beat offer think crime however reason especially.",
+			"created": "2024-02-17T12:45:28",
 			"updated": null,
-			"likes": 12,
-			"comments_number": 0,
-			"author_id": "30c4dd33-3ecb-463e-a9b3-16f5692d69f9",
-			"blog_url": "http://127.0.0.1:5000/api/v1/blogs/e667bc83-8fcd-41b4-a4e1-e14866a76063",
-			"author_url": "http://127.0.0.1:5000/api/v1/users/30c4dd33-3ecb-463e-a9b3-16f5692d69f9"
-		},
-		{
-			"id": "abf8c8c4-185b-4354-8692-639438cf5ee7",
-			"title": "Personal herself go stock tax.",
-			"post": "Although move man evening. Hundred wear price agency research.\nTrip serve happy change enter official themselves. Raise event statement this window thing.\nHowever indicate because rise college seat. Stay third threat others. Activity run thing best.",
-			"created": "2024-02-16T23:37:43",
-			"updated": null,
-			"likes": 8,
-			"comments_number": 2,
-			"author_id": "1d509239-21ca-4454-ad5b-e54db54ab374",
-			"blog_url": "http://127.0.0.1:5000/api/v1/blogs/abf8c8c4-185b-4354-8692-639438cf5ee7",
-			"author_url": "http://127.0.0.1:5000/api/v1/users/1d509239-21ca-4454-ad5b-e54db54ab374"
+			"likes": 0,
+			"comments_number": 6,
+			"author_id": "fc3ad8e9-b77b-45f5-ac25-e6aaec395e57",
+			"blog_url": "http://127.0.0.1:5000/api/v1/blogs/2d02075d-ce2d-43a8-ad72-527db475525c",
+			"author_url": "http://127.0.0.1:5000/api/v1/users/fc3ad8e9-b77b-45f5-ac25-e6aaec395e57"
 		}
 	],
-	"total_pages": 501,
+	"total_pages": 1001,
 	"page": 1,
-	"page_number": 2,
+	"page_number": 1,
 	"next_page": "http://127.0.0.1:5000/api/v1/blogs?currentPage=2",
 	"previous_page": null
 }
@@ -396,9 +429,28 @@ __Request__
 
 ```json
 {
-	"title": "a New Blog Post about ik",
-	"post": "This is the post for a new blog post",
-	"author_id": "4ce8900c-efb9-4cec-a84c-18f0155d0c04"
+    "title": "How to Make Marshmallows",
+    "introduction": "Marshmallows are sweet, fluffy treats that can be made at home with a few basic ingredients.",
+    "ingredients_involved": [
+        "2 tablespoons gelatin",
+        "1/2 cup cold water",
+        "2 cups granulated sugar",
+        "1/2 cup corn syrup",
+        "1/2 cup hot water",
+        "1 teaspoon vanilla extract",
+        "Pinch of salt",
+        "Powdered sugar for dusting"
+    ],
+    "steps_involved": [
+        "Sprinkle gelatin over cold water and let it bloom.",
+        "In a saucepan, mix sugar, corn syrup, and hot water, then bring to a boil.",
+        "Once boiling, pour into the gelatin mixture and mix with an electric mixer on high speed until fluffy.",
+        "Add vanilla extract and salt, then continue mixing until soft peaks form.",
+        "Pour the mixture into a greased and powdered sugar-dusted dish.",
+        "Let it set for at least 4 hours, then cut into cubes and dust with powdered sugar."
+    ],
+    "conclusion": "Enjoy your homemade marshmallows! Store them in an airtight container to keep them fresh.",
+    "author_id": "123e4567-e89b-12d3-a456-426614174000"
 }
 ```
 
@@ -409,7 +461,7 @@ null
 ```
 
 #### GET
-__Description__: Get a particulare blog
+__Description__: Get a particular blog
 __Request__
 
 ```json
@@ -420,15 +472,35 @@ __Response__
 
 ```json
 {
-	"id": "0c1d5bbe-25e1-453d-a910-9e6503a60013",
-	"title": "Provide control though.",
-	"post": "Staff note represent college house news. Minute pattern shake may road provide treatment build. Rock everything no pick party color. Role about ahead answer three.\nActivity can civil wife within join would significant. Hit sing away professional argue per able. Area never scene few economy or.\nSuccessful positive month laugh. Tree close collection over drug Mr. Its who red particular artist group represent. Bar enjoy system focus fast.",
-	"created": "2024-01-25T12:02:39",
+	"id": "712c07e3-3e14-46b2-aa53-2f3e6ad81a49",
+	"title": "Throughout war east couple ago memory record word.",
+	"introduction": "Staff foreign speak almost class expert president across allow work pass hospital herself city tell fall.",
+	"ingredients_involved": [
+		"potato\n",
+		"olive oil\n",
+		"potato\n",
+		"sugar\n",
+		"beef\n",
+		"rice\n"
+	],
+	"steps_involved": [
+		"Beautiful organization unit finally Mrs activity. Education trouble their rule consumer.",
+		"Friend important say form significant structure deal animal. Serious for room radio once late.",
+		"Certain suffer collection participant believe where she. Eye word on into become exist part.",
+		"Dinner article south it politics hold. Than consumer mind degree baby once close TV.",
+		"Nor into when music unit remember. Later race air possible beautiful chair.",
+		"Make program listen join indicate rich. Them everyone local account response security happen. Exactly speak girl idea wrong.",
+		"Toward remember good both. Call box gun or fire none nice. Police situation country describe pattern defense must position. Least for method safe high capital believe.",
+		"Would security American opportunity. Series onto read focus. Two any person budget agreement final popular focus.",
+		"Parent attention mission word edge even. Poor like thing right police professor different. Baby painting politics him stuff physical."
+	],
+	"conclusion": "Result art large course cup heart provide total consider include actually environment trade hair.",
+	"created": "2024-03-13T16:10:26",
 	"updated": null,
-	"likes": 1,
-	"comments_number": 2,
-	"author_id": "2ce20fc5-88fd-4f91-b6d8-d310a14510f5",
-	"comments_url": "http://127.0.0.1:5000/api/v1/blogs/0c1d5bbe-25e1-453d-a910-9e6503a60013/comments"
+	"likes": 0,
+	"comments_number": 1,
+	"author_id": "50f8bfb9-2e8f-479e-9da9-ecac6f343180",
+		"comments_url": "http://127.0.0.1:5000/api/v1/blogs/712c07e3-3e14-46b2-aa53-2f3e6ad81a49/comments"
 }
 ```
 
